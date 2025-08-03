@@ -1,0 +1,81 @@
+<section xmlns:th="http://www.thymeleaf.org"
+         xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+         layout:decorate="~{fragments/admin-layout}"
+         layout:fragment="body">
+
+    <div class="container mt-4">
+        <h2 class="mb-4 text-center">Danh sách tin nhắn</h2>
+
+      <table class="table table-bordered table-hover text-center shadow-sm rounded bg-white">
+    <thead class="table-primary sticky-top">
+        <tr>
+            <th>#</th>
+            <th>Người gửi</th>
+            <th>Email</th>
+            <th>Nội dung</th>
+            <th>Phản hồi</th>
+            <th>Thời gian</th>
+            <th>Hành động</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr th:each="msg, stat : ${messages}">
+            <td th:text="${currentPage * 10 + stat.index + 1}"></td>
+            <td th:text="${msg.name}">Người gửi</td>
+            <td th:text="${msg.email}">Email</td>
+            <td th:text="${#strings.abbreviate(msg.message, 40)}">Nội dung</td>
+            <td>
+                <span th:if="${msg.reply != null}" class="badge bg-success">Đã phản hồi</span>
+                <span th:if="${msg.reply == null}" class="badge bg-secondary">Chưa có</span>
+            </td>
+            <td th:text="${#temporals.format(msg.createdAt, 'dd/MM/yyyy HH:mm')}"></td>
+            <td>
+                <a th:href="@{'/admin/chat-messages/view/' + ${msg.messageId}}"
+                   class="btn btn-sm btn-outline-info me-1"
+                   title="Xem chi tiết">
+                    <i class="bi bi-eye-fill"></i>
+                </a>
+
+                <a th:if="${msg.reply == null}"
+                   th:href="@{'/admin/chat-messages/reply/' + ${msg.messageId}}"
+                   class="btn btn-sm btn-outline-warning me-1"
+                   title="Phản hồi">
+                    <i class="bi bi-reply-fill"></i>
+                </a>
+
+                <button th:if="${msg.reply != null}"
+                        class="btn btn-sm btn-outline-success me-1"
+                        title="Đã phản hồi" disabled>
+                    <i class="bi bi-check-circle-fill"></i>
+                </button>
+
+                <a th:href="@{'/admin/chat-messages/delete/' + ${msg.messageId}}"
+                   class="btn btn-sm btn-outline-danger"
+                   onclick="return confirm('Xác nhận xóa tin nhắn này?')"
+                   title="Xóa">
+                    <i class="bi bi-trash-fill"></i>
+                </a>
+            </td>
+        </tr>
+    </tbody>
+</table>
+
+        <div class="mt-3 d-flex justify-content-center">
+            <nav>
+                <ul class="pagination">
+                    <li class="page-item" th:classappend="${currentPage == 0} ? 'disabled'">
+                        <a class="page-link" th:href="@{/admin/chat-messages(page=${currentPage - 1})}">&laquo;</a>
+                    </li>
+                    <li class="page-item" th:each="i : ${#numbers.sequence(0, totalPages - 1)}"
+                        th:classappend="${i == currentPage} ? 'active'">
+                        <a class="page-link" th:href="@{/admin/chat-messages(page=${i})}" th:text="${i + 1}"></a>
+                    </li>
+                    <li class="page-item" th:classappend="${currentPage + 1 == totalPages} ? 'disabled'">
+                        <a class="page-link" th:href="@{/admin/chat-messages(page=${currentPage + 1})}">&raquo;</a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </div>
+</section>
+

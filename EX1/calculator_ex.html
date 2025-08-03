@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculator</title>
+    
+    <style>
+        body {
+            background: #fafafa;
+        }
+        .calc-wrapper {
+            max-width: 700px;
+            margin: 40px auto;
+            padding: 40px 30px 30px 30px;
+            background: #fff;
+            border: 2px solid #222;
+        }
+        .calc-table {
+            width: 100%;
+            margin-bottom: 30px;
+        }
+        .calc-table td {
+            padding: 18px 10px;
+        }
+        label {
+            font-weight: bold;
+            font-size: 1.3em;
+            color: #222;
+            text-align: right;
+            display: block;
+        }
+        input[type="number"] {
+            width: 60%;
+            padding: 12px 10px;
+            background: #3d3dd6;
+            color: #fff;
+            border: none;
+            font-size: 1.2em;
+            border-radius: 0;
+            box-sizing: border-box;
+            display: block;
+            margin-left: auto;
+        }
+        input[type="number"]:focus {
+            outline: none;
+            background: #23237b;
+        }
+        .result-row td {
+            padding-top: 10px;
+            font-size: 1.2em;
+        }
+        .button-row {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+        }
+        .calc-btn {
+            background: #3d3dd6;
+            color: #fff;
+            font-size: 2em;
+            padding: 10px 32px;
+            border: none;
+            border-radius: 0;
+            font-weight: bold;
+            cursor: pointer;
+            margin: 0 5px;
+            transition: background 0.2s;
+        }
+        .calc-btn:hover {
+            background: #23237b;
+        }
+        .exit-btn {
+            background: #23237b;
+            color: #fff;
+            font-size: 1.2em;
+            padding: 10px 32px;
+            border: none;
+            border-radius: 0;
+            font-weight: bold;
+            cursor: pointer;
+            margin-left: 10px;
+        }
+        .exit-btn:hover {
+            background: #1a1a5e;
+        }
+        .exit-btn:active {
+            background: #14144a;
+        }
+    </style>
+</head>
+<body>
+    <div class="calc-wrapper">
+        <form onsubmit="return false;">
+            <table class="calc-table">
+                <tr>
+                    <td><label for="numa">Number a:</label></td>
+                    <td><input type="number" id="numa" required></td>
+                </tr>
+                <tr>
+                    <td><label for="numb">Number b:</label></td>
+                    <td><input type="number" id="numb" required></td>
+                </tr>
+                <tr class="result-row">
+                    <td><label>Eq:</label></td>
+                    <td id="result" style="font-weight:normal;">...............................</td>
+                </tr>
+            </table>
+            <div class="button-row">
+                <button type="button" class="calc-btn" onclick="setOp('+')">+</button>
+                <button type="button" class="calc-btn" onclick="setOp('-')">-</button>
+                <button type="button" class="calc-btn" onclick="setOp('*')">*</button>
+                <button type="button" class="calc-btn" onclick="setOp('/')">/</button>
+                <button type="button" class="calc-btn" onclick="calculate()">=</button>
+                <button type="button" class="exit-btn" onclick="handleExit()">Exit</button>
+
+            </div>
+        </form>
+    </div>
+
+
+    <script>
+        let currentOp = null;
+        function setOp(op) {
+            currentOp = op;
+        }
+        function calculate() {
+            const a = parseFloat(document.getElementById('numa').value);
+            const b = parseFloat(document.getElementById('numb').value);
+            let res = '';
+            if (isNaN(a) || isNaN(b) || !currentOp) {
+                res = '...............................';
+            } else {
+                switch(currentOp) {
+                    case '+': res = a + b; break;
+                    case '-': res = a - b; break;
+                    case '*': res = a * b; break;
+                    case '/': res = b !== 0 ? (a / b) : 'NaN'; break;
+                }
+            }
+            document.getElementById('result').textContent = res;
+        }
+        function handleExit() {
+            window.close();
+        }
+    </script>
+
+</body>
+</html>

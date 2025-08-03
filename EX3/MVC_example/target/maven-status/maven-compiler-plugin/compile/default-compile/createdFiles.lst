@@ -1,0 +1,5 @@
+com\mycompany\mvc_example\Controller\StudentController.class
+com\mycompany\mvc_example\DAO\DatabaseConnection.class
+com\mycompany\mvc_example\MVC_example.class
+com\mycompany\mvc_example\View\StudentView.class
+com\mycompany\mvc_example\Model\Student.class
